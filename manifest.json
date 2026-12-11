@@ -1,0 +1,11 @@
+{
+  "name": "社區管理中心",
+  "short_name": "社區管理",
+  "lang": "zh-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f5f2",
+  "theme_color": "#28735a",
+  "orientation": "portrait"
+}
