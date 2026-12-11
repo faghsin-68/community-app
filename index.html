@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>光明社區管理中心</title>
+<meta name="theme-color" content="#28735a">
+<link rel="manifest" href="./manifest.json">
+<title>社區管理中心</title>
 <style>
 body {
   font-family: sans-serif;
@@ -15,7 +17,7 @@ body {
   background: white;
   max-width: 480px;
   margin: auto;
-  padding: 30px 15px;
+  padding: 25px 15px;
   border-radius: 20px;
   box-shadow: 0 4px 15px #00000015;
 }
@@ -27,14 +29,58 @@ p {
   font-size: 18px;
   line-height: 1.8;
 }
+#status {
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+.online {
+  background: #e0f5e7;
+  color: #16794c;
+}
+.offline {
+  background: #fff0d5;
+  color: #9a6000;
+}
 </style>
 </head>
 <body>
 <div class="card">
-  <h1>🏡 光明社區管理中心</h1>
-  <p>歡迎使用社區管理系統</p>
-  <p>手機版建置測試中</p>
-  <p>網頁連線測試成功</p>
+  <h1>🏡 社區管理中心</h1>
+  <p>手機離線功能測試版</p>
+  <p id="status">檢查網路中...</p>
+  <p id="ready">正在準備離線功能...</p>
+  <p>目前尚未連接正式帳冊</p>
 </div>
+
+<script>
+function updateStatus() {
+  const el = document.getElementById('status');
+  el.textContent = navigator.onLine
+    ? '🟢 網路已連線'
+    : '🟠 目前離線中';
+  el.className = navigator.onLine
+    ? 'online' : 'offline';
+}
+
+window.addEventListener('online', updateStatus);
+window.addEventListener('offline', updateStatus);
+updateStatus();
+
+const ready = document.getElementById('ready');
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => {
+      ready.textContent = '離線網頁已準備完成';
+    })
+    .catch(() => {
+      ready.textContent = '離線功能啟用失敗';
+    });
+} else {
+  ready.textContent = '此瀏覽器不支援離線功能';
+}
+</script>
 </body>
 </html>
