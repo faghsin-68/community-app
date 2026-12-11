@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google 同步測試</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #f0f5f2;
+  padding: 25px;
+  text-align: center;
+}
+button {
+  background: #28735a;
+  color: white;
+  padding: 18px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 20px;
+  width: 100%;
+}
+#result {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+
+<h2>Google 帳冊連線測試</h2>
+
+<button onclick="testConnection()">
+測試 Google 連線
+</button>
+
+<p id="result">尚未測試</p>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbyCQFzbn2nXWv9fyfXBoMbgCz0A7kqy19Wyz_UT4jrXrCHVPKjExNqww_2ZFVJMIhir/exec';
+
+async function testConnection() {
+  const result = document.getElementById('result');
+  result.textContent = '連線測試中...';
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'GET',
+      cache: 'no-store',
+      redirect: 'follow'
+    });
+
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error('伺服器回應異常');
+    }
+
+    result.textContent =
+      '✅ 連線成功\n' + data.message;
+
+  } catch (error) {
+    result.textContent =
+      '❌ 連線失敗\n' + error.message;
+  }
+}
+</script>
+
+</body>
+</html>
